@@ -144,11 +144,6 @@ public sealed partial class MainWindow
             _networkMonitorService.Start();
         }
 
-        if (!_announcementCheckTimer.IsEnabled)
-        {
-            _announcementCheckTimer.Start();
-        }
-
         DebugLog.Info("MainWindow.Memory", "App resumed");
     }
 

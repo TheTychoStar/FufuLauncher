@@ -46,30 +46,6 @@ public partial class App
         }
     }
 
-    private async Task CheckForAnnouncementAsync()
-    {
-        try
-        {
-            await Task.Delay(1500);
-
-            var announcementService = GetService<IAnnouncementService>();
-            var announcementUrl = await announcementService.CheckForNewAnnouncementAsync();
-
-            if (!string.IsNullOrEmpty(announcementUrl))
-            {
-                await _mainDispatcherQueue.EnqueueAsync(() =>
-                {
-                    var announcementWindow = new WebAnnouncementWindow(announcementUrl);
-                    announcementWindow.Activate();
-                });
-            }
-        }
-        catch (Exception ex)
-        {
-            DebugLog.Info("App.BackgroundTasks", $"[Announcement] Announcement check failed: {ex.Message}");
-        }
-    }
-
     private async Task RunStartupUpdateCheckAsync()
     {
         try

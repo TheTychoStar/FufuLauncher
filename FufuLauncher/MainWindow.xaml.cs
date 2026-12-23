@@ -234,7 +234,6 @@ public sealed partial class MainWindow : WindowEx
                     await ApplyMainWindowSizeAsync();
                     await Task.Delay(50);
                     await PerformMainInitAsync();
-                    _announcementCheckTimer.Start();
                     await CheckAndWarnVCRedistAsync();
                 }
                 catch (Exception ex)
@@ -253,28 +252,6 @@ public sealed partial class MainWindow : WindowEx
                 catch (Exception ex)
                 {
                     DebugLog.Info("MainWindow", $"Failed to play startup sound: {ex.Message}");
-                }
-            });
-
-            _ = Task.Run(async () =>
-            {
-                try
-                {
-                    await Task.Delay(1500);
-                    var announcementService = App.GetService<IAnnouncementService>();
-                    var announcementUrl = await announcementService.CheckForNewAnnouncementAsync();
-                    if (!string.IsNullOrEmpty(announcementUrl))
-                    {
-                        dispatcherQueue.TryEnqueue(() =>
-                        {
-                            var announcementWindow = new Views.WebAnnouncementWindow(announcementUrl);
-                            announcementWindow.Activate();
-                        });
-                    }
-                }
-                catch (Exception ex)
-                {
-                    DebugLog.Info("MainWindow", $"[Announcement] Announcement check failed: {ex.Message}");
                 }
             });
         });
@@ -446,10 +423,6 @@ public sealed partial class MainWindow : WindowEx
         _announcementService = App.GetService<IAnnouncementService>();
         _announcementCheckTimer = new DispatcherTimer { Interval = TimeSpan.FromMinutes(1) };
         _announcementCheckTimer.Tick += async (_, _) => await CheckPeriodicAnnouncementAsync();
-        if (!Helpers.AppPaths.IsFirstRun)
-        {
-            _announcementCheckTimer.Start();
-        }
 
         _constraintService = App.GetService<ConstraintService>();
         _constraintCheckTimer = new DispatcherTimer { Interval = TimeSpan.FromMinutes(1) };
