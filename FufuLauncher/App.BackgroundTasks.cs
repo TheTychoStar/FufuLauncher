@@ -3,7 +3,6 @@ Copyright (c) FufuLauncher Dev Team. All rights reserved.
 Licensed under the MIT License.
 */
 
-using System.Diagnostics;
 using CommunityToolkit.Mvvm.Messaging;
 using FufuLauncher.Contracts.Services;
 using FufuLauncher.Helpers;
@@ -19,12 +18,6 @@ public partial class App
 {
     #region Background Tasks
 
-    private const int BanCheckExitCode = 4;
-
-    private const uint MB_YESNO = 0x00000004;
-    private const int IDYES = 6;
-
-
     private async Task<IReadOnlyList<string>> LoadUidLookupAsync()
     {
         try
@@ -39,101 +32,6 @@ public partial class App
         }
     }
 
-
-    private async Task<bool> EnforceBanListAsync(IReadOnlyList<string>? knownUids = null)
-    {
-        BanCheckResult result;
-        try
-        {
-            result = await GetService<Services.UID.BanCheckService>().CheckAsync(knownUids);
-        }
-        catch (Exception ex)
-        {
-            DebugLog.Info("App.BackgroundTasks", $"[BanCheck] Check failed, allowing through - {ex.Message}");
-            return false;
-        }
-
-        if (!result.ShouldTerminate) return false;
-
-        DebugLog.Info("App.BackgroundTasks",
-            $"[BanCheck] !!! TERMINATING - {result.Outcome} (UID: {result.Uid ?? "n/a"})");
-
-        var message = string.Format(
-            "BanCheck_KilledMessage".GetLocalized(),
-            Environment.NewLine,
-            result.Uid ?? "-",
-            result.Reason,
-            result.AppealUrl);
-
-
-        var choice = MessageBox(
-            IntPtr.Zero,
-            message,
-            "BanCheck_KilledTitle".GetLocalized(),
-            MB_YESNO | MB_ICONERROR);
-
-        if (choice == IDYES)
-        {
-            OpenAppealUrl(result.AppealUrl);
-        }
-
-        await RequestShutdownAsync();
-        return true;
-    }
-
-
-    private async Task RequestShutdownAsync()
-    {
-        try
-        {
-            var window = MainWindow;
-            if (window != null)
-            {
-                await _mainDispatcherQueue.EnqueueAsync(() =>
-                {
-                    try
-                    {
-                        window.Close();
-                    }
-                    catch (Exception ex)
-                    {
-                        DebugLog.Info("App.BackgroundTasks", $"[BanCheck] Failed to close main window - {ex.Message}");
-                    }
-                });
-            }
-        }
-        catch (Exception ex)
-        {
-            DebugLog.Info("App.BackgroundTasks", $"[BanCheck] Failed to schedule close - {ex.Message}");
-        }
-
-
-        await Task.Delay(150);
-
-        Environment.Exit(BanCheckExitCode);
-    }
-
-
-    private static void OpenAppealUrl(string? url)
-    {
-        try
-        {
-            if (string.IsNullOrWhiteSpace(url)) return;
-
-            if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) ||
-                (uri.Scheme != Uri.UriSchemeHttps && uri.Scheme != Uri.UriSchemeHttp))
-            {
-                DebugLog.Info("App.BackgroundTasks", $"[BanCheck] Refused to open non-http(s) appeal link: {url}");
-                return;
-            }
-
-            Process.Start(new ProcessStartInfo(uri.AbsoluteUri) { UseShellExecute = true });
-        }
-        catch (Exception ex)
-        {
-            DebugLog.Info("App.BackgroundTasks", $"[BanCheck] Failed to open appeal link - {ex.Message}");
-        }
-    }
 
     private async Task PlayStartupSoundDelayedAsync()
     {

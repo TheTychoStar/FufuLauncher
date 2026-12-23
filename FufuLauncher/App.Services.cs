@@ -116,7 +116,6 @@ public partial class App
                 services.AddTransient<ControlPanelPage>();
                 services.AddSingleton<IUserInfoService, UserInfoService>();
                 services.AddSingleton<IUidLookupService, Services.UID.UidLookupService>();
-                services.AddSingleton<Services.UID.BanCheckService>();
 
                 services.AddSingleton<AccountManager>();
                 services.AddSingleton<GameRoleService>();
