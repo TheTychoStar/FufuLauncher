@@ -226,4 +226,11 @@
         <Copy SourceFiles="$(OutDir)runtimes\win-x64\native\YaeAchievementLib.dll" DestinationFiles="$(OutDir)YaeAchievementLib.dll" SkipUnchangedFiles="true" />
         <Message Text="已复制 YaeAchievementLib.dll 到输出根目录" Importance="high"/>
     </Target>
+
+    <!-- Workaround for WinRT.SourceGenerator failing with CS0016 when
+         EmitCompilerGeneratedFiles=true and the generated output folder has not
+         been created before XamlPreCompile runs. -->
+    <Target Name="CreateCompilerGeneratedFilesOutputPathBeforeXamlPreCompile"
+            DependsOnTargets="CreateCompilerGeneratedFilesOutputPath"
+            BeforeTargets="XamlPreCompile" />
 </Project>

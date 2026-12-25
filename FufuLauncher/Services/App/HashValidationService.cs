@@ -21,20 +21,20 @@ public class HashValidationService
 
             if (!File.Exists(hashFilePath))
             {
-                SendNotification("HashCheck_Failed".GetLocalized(), "HashCheck_FileNotFound".GetLocalized(),
-                    NotificationType.Error);
                 return;
             }
 
             string[] hashLines = await File.ReadAllLinesAsync(hashFilePath);
             if (hashLines.Length < 2)
             {
-                SendNotification("HashCheck_Failed".GetLocalized(), "HashCheck_FormatError".GetLocalized(),
-                    NotificationType.Error);
                 return;
             }
 
             string expectedCaptureAppHash = hashLines[1].Trim();
+            if (string.IsNullOrEmpty(expectedCaptureAppHash))
+            {
+                return;
+            }
 
             string captureAppPath = Path.Combine(baseDirectory, "CaptureApp.exe");
 

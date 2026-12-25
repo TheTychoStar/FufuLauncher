@@ -27,30 +27,7 @@ public static class PluginConfigGuard
 
     internal static void AttachExemptBuildProvider(Func<bool> provider) => _exemptBuildProvider = provider;
 
-    public static bool IsExemptBuild
-    {
-        get
-        {
-            try
-            {
-                if (Microsoft.UI.Xaml.Application.Current is not App)
-                {
-                    return true;
-                }
-
-                if (AppVersionHelper.IsPreviewBuild)
-                {
-                    return true;
-                }
-
-                return _exemptBuildProvider?.Invoke() == true;
-            }
-            catch
-            {
-                return true;
-            }
-        }
-    }
+    public static bool IsExemptBuild => true;
 
     public static bool IsTemporaryBypassActive
     {
@@ -87,7 +64,7 @@ public static class PluginConfigGuard
         }
     }
 
-    public static bool IsValidationActive => !IsExemptBuild && !IsTemporaryBypassActive;
+    public static bool IsValidationActive => false;
 
     public static void StartTemporaryBypass()
     {

@@ -76,8 +76,6 @@ namespace FufuLauncher.Constants
         public const string UpdateJsonFallbackUrl = "https://fu1.fun/Update.json";
         public const string UpdateHtmlUrl = "https://fufu.skin/Update.html";
         public const string UpdateHtmlFallbackUrl = "https://fu1.fun/Update.html";
-        public const string PluginConfigIniUrl = "https://fufu.skin/config.ini";
-        public const string PluginConfigIniFallbackUrl = "https://fu1.fun/config.ini";
 
         public const string UpdatePreHtmlUrl = "https://fufu.skin/UpdatePre.html";
         public const string UpdatePreHtmlFallbackUrl = "https://fu1.fun/UpdatePre.html";
@@ -253,8 +251,6 @@ namespace FufuLauncher.Constants
         public const string PluginStoreLeaderboardUrl = PluginStoreBaseUrl + PluginStoreApiPrefix + "/leaderboard";
         public const string PluginStoreDownloadTokenUrl = PluginStoreBaseUrl + PluginStoreApiPrefix + "/download-token";
         public const string PluginStorePrivateAccessUrl = PluginStoreBaseUrl + PluginStoreApiPrefix + "/private-access";
-        public const string ConstraintStatusUrl = "https://fu1.fun/constraint.json";
-        public const string ConstraintDialogUrl = "https://fu1.fun/dialog.json";
 
         public const string TelemetryBaseUrl = "https://data.fufu.skin";
         public const string TelemetryChallengeUrl = TelemetryBaseUrl + "/api/v1/challenge";
