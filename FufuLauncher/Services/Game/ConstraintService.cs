@@ -32,6 +32,8 @@ namespace FufuLauncher.Services
 
         public string BlockMessage => string.Empty;
 
+        public Task<string> GetBlockMessageAsync() => Task.FromResult(string.Empty);
+
         public async Task InitializeAsync()
         {
             try
